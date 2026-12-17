@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Gestion du Personnel",
+  "short_name": "Personnel",
+  "description": "Gestion et archivage sécurisé des dossiers du personnel.",
+  "lang": "fr-MA",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#183b63",
+  "icons": [
+    { "src": "/_cdn/static/0307e8ff-b5c5-420f-95f0-301ee16665fb-gardnet-gardiennage.ico", "sizes": "256x256", "type": "image/x-icon", "purpose": "any" },
+    { "src": "/_cdn/static/20f0f59d-b044-4635-a178-fe39c0b84779-gardnet-nettoyage.ico", "sizes": "256x256", "type": "image/x-icon", "purpose": "any" }
+  ]
+}
