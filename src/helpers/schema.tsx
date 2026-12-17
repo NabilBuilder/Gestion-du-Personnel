@@ -7,3 +7,217 @@ import type { ColumnType } from "kysely";
 
 export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   ? ColumnType<S, I | undefined, U>
+  : ColumnType<T, T | undefined, T>;
+
+export type Int8 = ColumnType<string, bigint | number | string, bigint | number | string>;
+
+export type Json = JsonValue;
+
+export type JsonArray = JsonValue[];
+
+export type JsonObject = {
+  [x: string]: JsonValue | undefined;
+};
+
+export type JsonPrimitive = boolean | number | string | null;
+
+export type JsonValue = JsonArray | JsonObject | JsonPrimitive;
+
+export type Timestamp = ColumnType<Date, Date | string, Date | string>;
+
+export type UserRole = "admin" | "user";
+
+export interface AuditLogs {
+  action: string;
+  actorId: Int8;
+  afterData: Json | null;
+  beforeData: Json | null;
+  createdAt: Generated<Timestamp>;
+  entityId: Int8 | null;
+  entityType: string;
+  id: Generated<Int8>;
+  siteId: Int8 | null;
+}
+
+export interface CandidateDocuments {
+  candidateId: Int8;
+  documentType: string;
+  driveFileId: string;
+  expiryDate: Timestamp | null;
+  fileSize: Int8 | null;
+  id: Generated<Int8>;
+  mimeType: string;
+  originalName: string;
+  status: Generated<string>;
+  uploadedAt: Generated<Timestamp>;
+  uploadedBy: Int8;
+}
+
+export interface Candidates {
+  archivedAt: Timestamp | null;
+  cin: string;
+  createdAt: Generated<Timestamp>;
+  createdBy: Int8;
+  department: Generated<string>;
+  email: string | null;
+  employmentEnd: Timestamp | null;
+  employmentStart: Timestamp | null;
+  fullName: string;
+  id: Generated<Int8>;
+  notes: string | null;
+  phone: string | null;
+  siteId: Int8;
+  status: Generated<string>;
+  updatedAt: Generated<Timestamp>;
+}
+
+export interface Clients {
+  city: Generated<string>;
+  createdAt: Generated<Timestamp>;
+  id: Generated<Int8>;
+  name: string;
+}
+
+export interface DeletionRequests {
+  candidateId: Int8;
+  createdAt: Generated<Timestamp>;
+  decidedAt: Timestamp | null;
+  decidedBy: Int8 | null;
+  id: Generated<Int8>;
+  purgeAfter: Timestamp | null;
+  reason: string | null;
+  requestedBy: Int8;
+  status: Generated<string>;
+}
+
+export interface DepartmentDocumentSettings {
+  active: Generated<boolean>;
+  conditionKey: string | null;
+  createdAt: Generated<Timestamp>;
+  department: string;
+  documentType: string;
+  id: Generated<Int8>;
+  quantity: Generated<number>;
+  required: Generated<boolean>;
+  sortOrder: Generated<number>;
+  updatedAt: Generated<Timestamp>;
+}
+
+export interface LoginAttempts {
+  attemptedAt: Generated<Timestamp | null>;
+  email: string;
+  id: Generated<number>;
+  success: Generated<boolean | null>;
+}
+
+export interface OauthAccounts {
+  createdAt: Generated<Timestamp | null>;
+  id: Generated<number>;
+  provider: string;
+  providerEmail: string;
+  providerUserId: string;
+  updatedAt: Generated<Timestamp | null>;
+  userId: number;
+}
+
+export interface OauthStates {
+  codeVerifier: string;
+  createdAt: Generated<Timestamp | null>;
+  expiresAt: Timestamp;
+  id: Generated<number>;
+  provider: string;
+  redirectUrl: string;
+  state: string;
+}
+
+export interface PasswordResetCodes {
+  attempts: Generated<number>;
+  codeHash: string;
+  createdAt: Generated<Timestamp>;
+  expiresAt: Timestamp;
+  id: Generated<number>;
+  usedAt: Timestamp | null;
+  userId: number;
+}
+
+export interface Sessions {
+  createdAt: Generated<Timestamp | null>;
+  expiresAt: Timestamp;
+  id: string;
+  lastAccessed: Generated<Timestamp | null>;
+  userId: number;
+}
+
+export interface UserGoogleConnections {
+  connectedAt: Generated<Timestamp>;
+  googleEmail: string;
+  userId: Int8;
+}
+
+export interface UserPasswords {
+  createdAt: Generated<Timestamp | null>;
+  id: Generated<number>;
+  passwordHash: string;
+  userId: number;
+}
+
+export interface Users {
+  avatarUrl: string | null;
+  createdAt: Generated<Timestamp | null>;
+  displayName: string;
+  email: string;
+  id: Generated<number>;
+  isActive: Generated<boolean>;
+  role: Generated<UserRole>;
+  updatedAt: Generated<Timestamp | null>;
+}
+
+export interface UserSites {
+  active: Generated<boolean>;
+  createdAt: Generated<Timestamp>;
+  id: Generated<Int8>;
+  siteId: Int8;
+  userId: Int8;
+}
+
+export interface WorkSites {
+  active: Generated<boolean>;
+  address: string | null;
+  city: Generated<string>;
+  clientId: Int8;
+  createdAt: Generated<Timestamp>;
+  department: Generated<string>;
+  id: Generated<Int8>;
+  name: string;
+}
+
+export interface DB {
+  auditLogs: AuditLogs;
+  candidateDocuments: CandidateDocuments;
+  candidates: Candidates;
+  clients: Clients;
+  deletionRequests: DeletionRequests;
+  departmentDocumentSettings: DepartmentDocumentSettings;
+  loginAttempts: LoginAttempts;
+  oauthAccounts: OauthAccounts;
+  oauthStates: OauthStates;
+  passwordResetCodes: PasswordResetCodes;
+  sessions: Sessions;
+  userGoogleConnections: UserGoogleConnections;
+  userPasswords: UserPasswords;
+  users: Users;
+  userSites: UserSites;
+  workSites: WorkSites;
+}
+
+
+// Use these for zod schema enums or other purposes, since the kysely enums are just types
+export const UserRoleArrayValues: [UserRole, ...UserRole[]] = ["admin","user"];
+// Table/column names whose snake_case spelling kysely's default CamelCasePlugin
+// cannot recover from the camelCase name used in code (an underscore directly
+// before a digit, e.g. reminder_48h_sent ⇄ reminder48hSent). The db helper's
+// CamelCasePlugin subclass consults this map so those identifiers work in
+// queries. Regenerated on every schema pull.
+export const kyselyIdentifierOverrides: Record<string, string> = {};
+
+// Note: kysely maps the table/column/enum names from snake_case to camelCase and PascalCase. When running SQL statements, make sure to use snake_case, but TypeScript code should use camelCase or PascalCase.
