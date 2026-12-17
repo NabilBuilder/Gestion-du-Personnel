@@ -38,3 +38,15 @@ Les données des candidats et les documents doivent rester dans le stockage appl
 Le projet Floot existant reste la référence de l'application. GitHub sert à conserver le code source, son historique et les changements contrôlés. Toute reprise ou synchronisation doit comparer les versions et vérifier les fichiers avant intégration ; aucune synchronisation automatique n'est présumée.
 
 Aucun déploiement en production n'est effectué sans demande explicite.
+
+
+## Code source import
+
+The original Floot source is being copied into `src/` while preserving the original relative paths. This is an incremental source backup, not yet a standalone build.
+
+- Floot remains the functional source of truth.
+- Some files and Floot-provided runtime services still need to be inventoried before the repository can run independently.
+- No candidate records, identity documents, photos, database exports, credentials, OAuth tokens, or environment secrets belong in this repository.
+- See [the roadmap](docs/ROADMAP.md) for the imported-file scope and remaining work.
+
+Do not deploy this repository as a production application until the missing runtime configuration and integrations have been reviewed and tested.
